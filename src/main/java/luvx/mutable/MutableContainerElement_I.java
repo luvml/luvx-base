@@ -10,11 +10,11 @@ public interface MutableContainerElement_I<I extends MutableContainerElement_I<I
     default I ____(Frag_I<?>... fragments){
         return addContent(fragments);
     }
-    default I ____(String ... fragments){
+    default I ____(CharSequence ... fragments){
         return addContent(fragments);
     }
     
     I addContent(Iterable<Frag_I<?>> fragments);
     I addContent(Frag_I<?>... fragments);
-    I addContent(String ... fragments);
+    I addContent(CharSequence ... fragments);
 }
