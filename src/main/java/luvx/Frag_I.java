@@ -64,13 +64,9 @@ import luvx.ftype.FragType_I;
  *    JSoup dom objects for manipulation, inspection etc.
  *    Result: Unified API for diverse output formats under iterative evolution
  */
-public interface Frag_I<I extends Frag_I<I>> extends Self_I<I>, CharSequence {
-
+public interface Frag_I<I extends Frag_I<I>> extends Self_I<I>, NameOnlyCharSeq {
     // PROTOTYPE (proto/charsequence-varargs): a CharSequence in name only, so a fragment can stand in a
-    // CharSequence... argument list next to plain strings. None of the text methods mean anything.
-    @Override default int length() { throw new UnsupportedOperationException("a fragment is not text: " + getClass().getSimpleName()); }
-    @Override default char charAt(int index) { throw new UnsupportedOperationException("a fragment is not text: " + getClass().getSimpleName()); }
-    @Override default CharSequence subSequence(int start, int end) { throw new UnsupportedOperationException("a fragment is not text: " + getClass().getSimpleName()); }
+    // CharSequence... argument list next to plain strings. Its text methods throw; see NameOnlyCharSeq.
 
     
     /**
