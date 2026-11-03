@@ -43,7 +43,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- PROTOTYPE: Frag_I extends luvx.NameOnlyCharSeq, which lives here so luvs (which has no luvx-base) can guard against it too. Needs a char_sequence release that has NameOnlyCharSeq. -->
+    <!-- Frag_I extends luvx.NameOnlyCharSeq, which lives in luvx-char_sequence so that luvs (which does not depend on luvx-base) can refuse a fragment passed as CSS text too. -->
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
