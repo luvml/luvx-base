@@ -65,7 +65,7 @@ import luvx.ftype.FragType_I;
  *    Result: Unified API for diverse output formats under iterative evolution
  */
 public interface Frag_I<I extends Frag_I<I>> extends Self_I<I>, NameOnlyCharSeq {
-    // PROTOTYPE (proto/charsequence-varargs): a CharSequence in name only, so a fragment can stand in a
+    // a CharSequence in name only, so a fragment can stand in a
     // CharSequence... argument list next to plain strings. Its text methods throw; see NameOnlyCharSeq.
 
     
