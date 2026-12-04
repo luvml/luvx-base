@@ -176,7 +176,28 @@ switch (fragment.fragType()) {
 }
 ```
 
-### 2. Zero-Cast Type Safety
+### 2. Attributes with no markup: behaviors (2.6)
+
+An attribute is either a markup attribute (`name="value"`) or a behavior: an event listener, a reference to the element created for it, or a DOM property. Behaviors exist only once a tree runs as a live UI (in the browser through luvtea), so they go wherever attributes go but never reach markup. `fragType()` gives `Attr_T` for both; one level further down tells them apart, and each level is optional, as everywhere in luvx:
+
+```java
+switch (frag.fragType()) {
+    case Attr_T a -> switch (a.attrType()) {
+        case MarkupAttr_T m -> handleAttribute(m.markupAttr());
+        case Behavior_T b -> switch (b.behaviorType()) {
+            case Listener_T l -> handleListener(l.listener().event());
+            case Ref_T r -> handleRef(r.ref());
+            case Prop_T p -> handleProperty(p.prop().property());
+        };
+    };
+    case Node_T n -> handleNode(n.node());
+    case Frags_T f -> handleFragments(f.frags());
+}
+```
+
+Elements keep behaviors apart from their attributes (`Element_I.behaviors()` beside `attributes()`), so a renderer that writes markup leaves them out without knowing they exist.
+
+### 3. Zero-Cast Type Safety
 
 No casting needed - types are preserved through the hierarchy:
 
@@ -213,7 +234,7 @@ String processFragment(Frag_I<?> frag) {
 }
 ```
 
-### 3. Grammar Flexibility
+### 4. Grammar Flexibility
 
 The same DSL foundation adapts to different language requirements:
 

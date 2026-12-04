@@ -4,6 +4,7 @@ import luvx.composable.HasAttributes;
 import luvx.composable.HasTagName;
 import luvx.ftype.ElementType_I;
 import luvx.ftype.Element_T;
+import java.util.List;
 
 /**
  * Base interface for all element types (containers, void elements, processing instructions).
@@ -13,6 +14,11 @@ import luvx.ftype.Element_T;
 public interface Element_I<I extends Element_I<I>> extends Node_I<I>, HasAttributes<I>, HasTagName<I>{
     
     ElementType_I<I> elementType();
+
+    /** Listeners, refs and DOM properties given to this element, in order. They are never part of {@link #attributes()}. */
+    default List<Behavior_I<?>> behaviors() {
+        return List.of();
+    }
     
     @Override
     default Element_T<I> nodeType() {

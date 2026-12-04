@@ -4,7 +4,7 @@ import luvx.Attr_I;
 import luvx.Node_I;
 
 /**
- * Type discriminator for attributes. Terminal in discrimination hierarchy.
+ * Type discriminator for attributes. Discriminates further through {@link #attrType()}: a markup attribute or a behavior.
  */
 public final class Attr_T<I extends Attr_I<I>> implements FragType_I<I>{
     final I obj;
@@ -13,8 +13,12 @@ public final class Attr_T<I extends Attr_I<I>> implements FragType_I<I>{
         this.obj = obj;
     }
     
-    // there is no Attr type, because that concept doesn't exist as per xml standards
+    // XML has no kinds of attribute. attrType() is luvx's own split, like Frags_T: whether the attribute reaches markup.
     
+    public AttrType_I<I> attrType() {
+        return obj.attrType();
+    }
+
     public I attr(){
         return obj;
     }
